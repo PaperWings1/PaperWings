@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no" />
+  <meta name="description" content="Official Technical Support, FAQ, and troubleshooting guide for Paper Wings." />
+  <title>Paper Wings · Technical Support</title>
+  <style>
+    :root {
+      --canvas-paper: #F7F3EB;
+      --card-paper: #FFFDF9;
+      --pill-surface: #EFEAE0;
+      --cutting-mat: #DCE6E3;
+      --cutting-grid: #B7C8C4;
+      --border-soft: #E2DACB;
+      --ink-primary: #1E2633;
+      --ink-secondary: #6B7482;
+      --amber-primary: #E59B2D;
+      --amber-dark: #D4861C;
+      --sky-accent: #4B9CD3;
+      --sage-success: #4FA977;
+      --terracotta: #D95B4A;
+      --terracotta-dark: #B94435;
+      --shadow-card: 0 8px 24px rgba(30, 38, 51, 0.06);
+      --radius-card: 20px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas-paper);
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--canvas-paper);
+      background-image:
+        linear-gradient(to right, rgba(183, 200, 196, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(183, 200, 196, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      box-shadow: 0 4px 16px rgba(30, 38, 51, 0.06);
+    }
+
+    .top-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .top-brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--cutting-mat);
+      border: 1.5px solid var(--cutting-grid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .top-brand-text {
+      min-width: 0;
+    }
+
+    .top-brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft);
+      background: var(--card-paper);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--pill-surface);
+      border-color: var(--amber-primary);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn-primary {
+      border: none;
+      background: var(--amber-primary);
+      color: #FFFDF9;
+      box-shadow: 0 3px 0 var(--amber-dark), 0 6px 14px rgba(229, 155, 45, 0.28);
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--amber-dark);
+      border-color: transparent;
+    }
+
+    .close-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--terracotta);
+      color: #FFFDF9;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--terracotta-dark), 0 6px 14px rgba(217, 91, 74, 0.28);
+    }
+
+    body.in-webview .close-btn {
+      display: inline-flex;
+    }
+
+    body.in-webview .browser-only {
+      display: none;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: var(--card-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--amber-primary), var(--sky-accent), var(--sage-success));
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-surface);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .meta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-success);
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--border-soft);
+      background: var(--card-paper);
+      color: var(--ink-primary);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--pill-surface);
+      border-color: var(--amber-primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-amber {
+      border: none;
+      background: var(--amber-primary);
+      color: #FFFDF9;
+      box-shadow: 0 3px 0 var(--amber-dark), 0 6px 14px rgba(229, 155, 45, 0.25);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+    }
+
+    .btn-sage {
+      border: none;
+      background: var(--sage-success);
+      color: #FFFDF9;
+      box-shadow: 0 3px 0 #3C865C, 0 6px 14px rgba(79, 169, 119, 0.24);
+    }
+
+    /* Quick TOC */
+    .toc-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .toc-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-pill {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--card-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-pill:hover,
+    .toc-pill:active {
+      background: var(--pill-surface);
+      border-color: var(--amber-primary);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      scroll-margin-top: 74px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: var(--pill-surface);
+      color: var(--amber-dark);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--ink-primary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .callout {
+      background: var(--cutting-mat);
+      border: 1px solid var(--cutting-grid);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .info-tile {
+      background: var(--canvas-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .info-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .info-value a {
+      color: var(--amber-dark);
+      text-decoration: none;
+    }
+
+    .info-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick Guide Grid */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .guide-item {
+      background: var(--canvas-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .guide-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--cutting-mat);
+      border: 1px solid var(--cutting-grid);
+      color: var(--ink-primary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    details.faq-item {
+      background: var(--canvas-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--amber-primary);
+      background: #FFFBF3;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--pill-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+      color: var(--ink-secondary);
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--amber-dark);
+    }
+
+    .faq-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    /* Troubleshooting Cards */
+    .trouble-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .trouble-item {
+      background: var(--canvas-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .trouble-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-surface);
+      color: var(--ink-secondary);
+    }
+
+    /* Support Message Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink-primary);
+      background: var(--canvas-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sky-accent);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .inline-link {
+      color: var(--sky-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 14px 8px 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .footer a {
+      color: var(--amber-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-primary);
+      color: #FFFDF9;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(30, 38, 51, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-soft);
+      background: var(--card-paper);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 520px) {
+      .hero-card, .card {
+        padding: 17px 15px;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
+      .hero-cta-row .btn,
+      .form-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-brand">
+        <div class="top-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 3L3 10.5L10.2 13.8L13.5 21L21 3Z" fill="#FFFDF9" stroke="#1E2633" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.2 13.8L21 3" stroke="#E59B2D" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="top-brand-text">
+          <div class="top-brand-name">Paper Wings</div>
+          <div class="top-brand-sub">Technical Support</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="nav-btn browser-only" href="https://paperwings1.github.io/PaperWings/privacy-policy.html">Privacy Policy</a>
+        <a class="nav-btn nav-btn-primary browser-only" href="mailto:support@paperwings.com?subject=Paper%20Wings%20Support">Contact Us</a>
+        <button type="button" class="close-btn" id="btn-close" aria-label="Close Support Page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="top">
+    <header class="hero-card">
+      <h1 class="brand-title">Paper Wings Technical Support</h1>
+      <p class="brand-subtitle">Origami Flight Game · Player Help, FAQ &amp; Troubleshooting</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">
+          <span class="meta-dot"></span>
+          <span>Support: support@paperwings.com</span>
+        </span>
+        <span class="meta-pill">
+          <span>Platforms: iOS &amp; Android</span>
+        </span>
+        <span class="meta-pill">
+          <span>Reply Time: 1–2 Business Days</span>
+        </span>
+      </div>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-amber" href="mailto:support@paperwings.com?subject=Paper%20Wings%20Support%20Request">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Email support@paperwings.com</span>
+        </a>
+        <button type="button" class="btn" id="btn-copy-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Copy Support Email</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="toc-wrap" aria-label="Support Sections">
+      <a class="toc-pill" href="#sec-contact">1. Contact</a>
+      <a class="toc-pill" href="#sec-guide">2. Gameplay Guide</a>
+      <a class="toc-pill" href="#sec-faq">3. FAQ</a>
+      <a class="toc-pill" href="#sec-troubleshoot">4. Troubleshooting</a>
+      <a class="toc-pill" href="#sec-report">5. Send a Report</a>
+      <a class="toc-pill" href="#sec-privacy">6. Data &amp; Privacy</a>
+    </nav>
+
+    <!-- 1. Contact -->
+    <section class="card" id="sec-contact">
+      <h2 class="section-title">
+        <span class="section-num">1</span>
+        <span>Contact Support</span>
+      </h2>
+      <p>Need help with Paper Wings, want to report a bug, or have feedback about folding kits and flight physics? Reach our support team directly by email.</p>
+
+      <div class="contact-grid">
+        <div class="info-tile">
+          <div class="info-label">Official Support Email</div>
+          <div class="info-value"><a href="mailto:support@paperwings.com">support@paperwings.com</a></div>
+        </div>
+        <div class="info-tile">
+          <div class="info-label">Supported Devices</div>
+          <div class="info-value">iPhone / iPad (iOS) &amp; Android</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-label">Typical Response</div>
+          <div class="info-value">Within 1–2 business days</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Helpful details to include:</strong> Your device model, OS version, the scene or paper plane kit involved, and a brief description (or screenshot) of what happened.
+      </div>
+    </section>
+
+    <!-- 2. Quick Gameplay Guide -->
+    <section class="card" id="sec-guide">
+      <h2 class="section-title">
+        <span class="section-num">2</span>
+        <span>Quick Gameplay Guide</span>
+      </h2>
+      <p>Paper Wings combines hands-on origami folding with real-time aerodynamics. Here is how a flight works:</p>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="guide-badge">Step 1</span>
+            <span>Choose a Sky (3 Scenes)</span>
+          </div>
+          <p class="muted">Start in <strong>Bison Plains</strong> (free) or unlock <strong>Golden Savanna</strong> and <strong>Giza Dunes</strong> via optional rewarded video ads. Each scene has unique launch elevation and wind conditions.</p>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="guide-badge">Step 2</span>
+            <span>Pick a Kit (11 Designs)</span>
+          </div>
+          <p class="muted"><strong>Classic Dart</strong>, <strong>Stable Dart</strong>, and <strong>Boat Glider</strong> are unlocked from the start. 8 more origami kits can be unlocked permanently with rewarded ads.</p>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="guide-badge">Step 3</span>
+            <span>Fold Studio</span>
+          </div>
+          <p class="muted">Drag the gold fold handles carefully to match each step. Your fold symmetry, crease alignment, and precision directly shape the 3D plane and its flight physics.</p>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="guide-badge">Step 4</span>
+            <span>Launch &amp; Steer</span>
+          </div>
+          <p class="muted">Grab the hand and drag upward to launch—drag distance sets throw power, and horizontal offset sets heading. Once airborne, hold and drag left/right to bank and steer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FAQ -->
+    <section class="card" id="sec-faq">
+      <h2 class="section-title">
+        <span class="section-num">3</span>
+        <span>Frequently Asked Questions</span>
+      </h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Are there any in-app purchases, coins, or subscriptions?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            No. Paper Wings has no real-money purchases, no coins, and no shop. Locked scenes and origami kits are unlocked permanently by watching a short optional rewarded video ad.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Why does my paper plane turn on its own or stall right after launch?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            Paper Wings simulates lift, drag, stall angle, and fold symmetry in real time. Uneven folds in Fold Studio create natural roll or yaw drift, and throwing at too steep an angle can stall the wing. Try tapping <strong>Start over</strong> in Fold Studio for cleaner symmetry, or enable <strong>Flight assist</strong> in <strong>Settings</strong>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can I play offline without an internet connection?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            Yes. Folding, launching, flying, and local records work completely offline without an account. An internet connection is only required when watching optional rewarded ads to unlock new scenes/kits or opening web pages.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How are Ranks and Personal Bests tracked?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            Each of the 11 paper plane kits and 3 flight scenes keeps its own personal best distance on your device. Open <strong>Ranks</strong> from the Lobby dock to view your kit distance ladder and career totals.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I reset my game progress?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            Open <strong>Settings</strong> (gear icon), tap <strong>Reset progress</strong>, and tap again within 3 seconds to confirm. Your sound, music, haptics, and flight assist preferences are kept.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can I sync or transfer my progress to a new phone?</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">
+            Progress is currently stored locally on your device (<code>paperwings_v1.json</code>) without cloud accounts. Uninstalling the app removes local save data.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. Troubleshooting -->
+    <section class="card" id="sec-troubleshoot">
+      <h2 class="section-title">
+        <span class="section-num">4</span>
+        <span>Troubleshooting</span>
+      </h2>
+      <p>If something is not working as expected, try these quick checks before contacting us:</p>
+
+      <div class="trouble-list">
+        <div class="trouble-item">
+          <div class="trouble-title">
+            <span>Rewarded video ad does not load or unlock</span>
+            <span class="tag-pill">Network &amp; Ads</span>
+          </div>
+          <p class="muted">Ensure you have a stable Wi-Fi or cellular connection, disable VPN/ad-blocking DNS rules if active, wait a few seconds, and tap the unlock button again. Ad availability can also vary by region.</p>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-title">
+            <span>No sound effects, music, or vibration</span>
+            <span class="tag-pill">Audio &amp; Haptics</span>
+          </div>
+          <p class="muted">Check <strong>Sound effects</strong>, <strong>Ambient music</strong>, and <strong>Haptics</strong> inside in-game <strong>Settings</strong>. On iPhone/iPad, also verify that the physical Silent/Ring switch is not muted and system haptics are enabled.</p>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-title">
+            <span>Unable to grab the launch hand or fold handle</span>
+            <span class="tag-pill">Touch Controls</span>
+          </div>
+          <p class="muted">Place your finger directly over the glowing gold circle on the hand or fold guide before dragging. Avoid starting drags from the very bottom screen edge where OS home-bar gestures take priority.</p>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-title">
+            <span>Stuttering or low frame rate during flight</span>
+            <span class="tag-pill">Performance</span>
+          </div>
+          <p class="muted">Close unused background apps and turn off Low Power / Battery Saver mode while playing so your device can maintain smooth 3D rendering.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Report Builder -->
+    <section class="card" id="sec-report">
+      <h2 class="section-title">
+        <span class="section-num">5</span>
+        <span>Send a Support Request</span>
+      </h2>
+      <p>Fill out the quick form below to open a pre-formatted email to <a class="inline-link" href="mailto:support@paperwings.com">support@paperwings.com</a>, or copy the message to paste into your preferred webmail.</p>
+
+      <form id="support-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="issue-type">Topic</label>
+            <select id="issue-type" name="issueType">
+              <option value="Bug / Crash">Bug / Crash</option>
+              <option value="Rewarded Ad / Unlock Issue">Rewarded Ad / Unlock Issue</option>
+              <option value="Folding or Flight Controls">Folding or Flight Controls</option>
+              <option value="Privacy / Data Request">Privacy / Data Request</option>
+              <option value="General Feedback">General Feedback</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="platform">Platform</label>
+            <select id="platform" name="platform">
+              <option value="iOS (iPhone / iPad)">iOS (iPhone / iPad)</option>
+              <option value="Android">Android</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="device-info">Device Model &amp; OS Version (Optional)</label>
+            <input id="device-info" name="deviceInfo" type="text" placeholder="e.g., iPhone 15, iOS 18.2 or Pixel 8, Android 15" />
+          </div>
+
+          <div class="field field-full">
+            <label for="issue-desc">Description</label>
+            <textarea id="issue-desc" name="issueDesc" placeholder="Tell us what happened, which scene or origami kit you were using, and any steps to reproduce the issue..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-amber">Open Email App</button>
+          <button type="button" class="btn btn-sage" id="btn-copy-report">Copy Report Text</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 6. Data & Privacy -->
+    <section class="card" id="sec-privacy">
+      <h2 class="section-title">
+        <span class="section-num">6</span>
+        <span>Data, Save Storage &amp; Privacy</span>
+      </h2>
+      <p>Paper Wings respects your privacy and requires no user registration:</p>
+      <ul>
+        <li><strong>Local Saves:</strong> Player profile, unlocks, settings, and personal bests are stored locally on your device (<code>paperwings_v1.json</code>).</li>
+        <li><strong>iOS App Tracking Transparency (ATT):</strong> You can manage ad tracking permissions anytime in <strong>iOS Settings → Privacy &amp; Security → Tracking</strong>.</li>
+        <li><strong>Android Ad Preferences:</strong> Manage personalized ads anytime in <strong>Android Settings → Google → Ads</strong>.</li>
+        <li><strong>Privacy Policy:</strong> Read our full <a class="inline-link" id="link-privacy" href="privacy-policy.html">Paper Wings Privacy Policy</a> for details on third-party SDKs (Google AdMob, Facebook SDK, Unity, and UniWebView).</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="mailto:support@paperwings.com">support@paperwings.com</a>
+        <span>·</span>
+        <a id="footer-privacy" href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div>© 2026 Paper Wings. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var SUPPORT_EMAIL = "support@paperwings.com";
+      var toastEl = document.getElementById("toast");
+      var backTop = document.getElementById("backTop");
+      var btnClose = document.getElementById("btn-close");
+      var btnCopyEmail = document.getElementById("btn-copy-email");
+      var btnCopyReport = document.getElementById("btn-copy-report");
+      var supportForm = document.getElementById("support-form");
+      var toastTimer = null;
+
+      function hasUnityBridge() {
+        return Boolean(
+          (window.uniwebview && typeof window.uniwebview.send === "function") ||
+          (window.andapp && typeof window.andapp.postMessage === "function") ||
+          (window.iosapp && typeof window.iosapp.postMessage === "function")
+        );
+      }
+
+      function sendToUnity(action, params) {
+        var payload = params == null ? {} : params;
+        if (window.uniwebview && typeof window.uniwebview.send === "function") {
+          window.uniwebview.send(action, payload);
+          return true;
+        }
+        if (window.andapp && typeof window.andapp.postMessage === "function") {
+          window.andapp.postMessage(action, payload);
+          return true;
+        }
+        if (window.iosapp && typeof window.iosapp.postMessage === "function") {
+          window.iosapp.postMessage(action, payload);
+          return true;
+        }
+        return false;
+      }
+
+      if (hasUnityBridge()) {
+        document.body.classList.add("in-webview");
+      }
+
+      if (btnClose) {
+        btnClose.addEventListener("click", function () {
+          if (!sendToUnity("close", {})) {
+            window.location.href = "uniwebview://close";
+          }
+        });
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("visible");
+        }, 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (err) {
+          showToast("Copy failed — please copy manually");
+        }
+        document.body.removeChild(area);
+      }
+
+      if (btnCopyEmail) {
+        btnCopyEmail.addEventListener("click", function () {
+          copyText(SUPPORT_EMAIL, "Copied support@paperwings.com");
+        });
+      }
+
+      function buildSupportPayload() {
+        var issueType = document.getElementById("issue-type").value;
+        var platform = document.getElementById("platform").value;
+        var deviceInfo = document.getElementById("device-info").value.trim() || "Not specified";
+        var issueDesc = document.getElementById("issue-desc").value.trim() || "(Describe your question or issue here)";
+
+        var subject = "[Paper Wings Support] " + issueType + " (" + platform + ")";
+        var body = [
+          "Game: Paper Wings",
+          "Topic: " + issueType,
+          "Platform: " + platform,
+          "Device & OS: " + deviceInfo,
+          "",
+          "Description:",
+          issueDesc
+        ].join("\n");
+
+        return { subject: subject, body: body };
+      }
+
+      if (supportForm) {
+        supportForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var payload = buildSupportPayload();
+          var mailtoUrl = "mailto:" + SUPPORT_EMAIL +
+            "?subject=" + encodeURIComponent(payload.subject) +
+            "&body=" + encodeURIComponent(payload.body);
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (btnCopyReport) {
+        btnCopyReport.addEventListener("click", function () {
+          var payload = buildSupportPayload();
+          var fullText = "To: " + SUPPORT_EMAIL + "\nSubject: " + payload.subject + "\n\n" + payload.body;
+          copyText(fullText, "Support report copied to clipboard");
+        });
+      }
+
+      // Detect platform automatically as a helpful default for the form
+      var ua = navigator.userAgent || "";
+      var platformSelect = document.getElementById("platform");
+      if (platformSelect) {
+        if (/Android/i.test(ua)) {
+          platformSelect.value = "Android";
+        } else if (/iPhone|iPad|iPod/i.test(ua)) {
+          platformSelect.value = "iOS (iPhone / iPad)";
+        }
+      }
+
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 240) {
+          backTop.classList.add("visible");
+        } else {
+          backTop.classList.remove("visible");
+        }
+      }, { passive: true });
+
+      backTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
