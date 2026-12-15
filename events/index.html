@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" class="is-minimized">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Paper Wings · Origami Guide &amp; How to Play</title>
@@ -39,8 +37,7 @@
       user-select: none;
     }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -375,10 +372,7 @@
       margin-bottom: 12px;
       scrollbar-width: none;
     }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
+    .filter-row::-webkit-scrollbar { display: none; }
 
     .filter-pill {
       flex-shrink: 0;
@@ -461,22 +455,10 @@
       border-radius: 999px;
       color: #FFFDF9;
     }
-
-    .diff-easy {
-      background: var(--sage-success);
-    }
-
-    .diff-medium {
-      background: var(--sky-accent);
-    }
-
-    .diff-hard {
-      background: var(--lavender-adv);
-    }
-
-    .diff-expert {
-      background: var(--terracotta);
-    }
+    .diff-easy { background: var(--sage-success); }
+    .diff-medium { background: var(--sky-accent); }
+    .diff-hard { background: var(--lavender-adv); }
+    .diff-expert { background: var(--terracotta); }
 
     .plane-name-main {
       font-size: 14.5px;
@@ -629,15 +611,8 @@
     }
 
     @keyframes sheetUp {
-      from {
-        transform: translateY(24px);
-        opacity: 0;
-      }
-
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .modal-head {
@@ -762,47 +737,41 @@
       .win-body {
         padding: 22px 24px 32px;
       }
-
       .hero-card {
         padding: 24px;
       }
-
       .hero-title {
         font-size: 26px;
       }
-
       .guide-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
-
       .planes-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
       }
-
       .plane-preview-box {
         height: 122px;
       }
-
       .modal-backdrop {
         align-items: center;
       }
     }
+    /* Platform initialization gate; the original visual styles above are unchanged. */
+    #h5Stage[hidden] { display: none !important; }
   </style>
 </head>
-
 <body class="is-minimized">
 
-  <div id="h5Stage" class="h5-stage is-minimized">
+  <div id="h5Stage" class="h5-stage is-minimized" hidden>
     <div class="h5-window" role="dialog" aria-label="Paper Wings Origami Guide">
       <!-- Top Bar: Brand + Maximize/Minimize + Close -->
       <header class="win-header">
         <div class="brand-group">
           <div class="brand-badge" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M21 3L3 10.5L10.5 13.5L18.5 6L12.5 14.5L15.5 21L21 3Z" fill="#FFFDF9" stroke="#FFFDF9"
-                stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M21 3L3 10.5L10.5 13.5L18.5 6L12.5 14.5L15.5 21L21 3Z" fill="#FFFDF9" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="brand-text">
@@ -830,12 +799,10 @@
           <span class="hero-tag">PAPER CRAFT · FOLD &amp; FLY</span>
           <h1 class="hero-title">Fold Your Own Wings, Soar Across Three Worlds</h1>
           <p class="hero-desc">
-            From the 5-step Basic Dart to the 9-step expert Sailor Wing, every crease shapes real aerodynamic lift,
-            drag, and stability. Tap any plane below to preview its step-by-step folding guide!
+            From the 5-step Basic Dart to the 9-step expert Sailor Wing, every crease shapes real aerodynamic lift, drag, and stability. Tap any plane below to preview its step-by-step folding guide!
           </p>
           <div class="hero-actions">
-            <button id="btnHeroReturn" class="btn-return-game" type="button"
-              style="flex: none; padding: 0 20px; height: 42px; font-size: 14px;">
+            <button id="btnHeroReturn" class="btn-return-game" type="button" style="flex: none; padding: 0 20px; height: 42px; font-size: 14px;">
               <span>✈</span>
               <span>Return to Game</span>
             </button>
@@ -859,24 +826,21 @@
             <div class="guide-num">2</div>
             <div class="guide-content">
               <h4>Precision 3D Fold Studio</h4>
-              <p>Drag paper corners along the dashed crease guides. Higher Fold Grades directly boost lift and glide
-                stability.</p>
+              <p>Drag paper corners along the dashed crease guides. Higher Fold Grades directly boost lift and glide stability.</p>
             </div>
           </article>
           <article class="guide-card">
             <div class="guide-num">3</div>
             <div class="guide-content">
               <h4>Pull Back &amp; Launch</h4>
-              <p>Grab and pull back on the launch pad to charge throw power, then release to send your glider skyward.
-              </p>
+              <p>Grab and pull back on the launch pad to charge throw power, then release to send your glider skyward.</p>
             </div>
           </article>
           <article class="guide-card">
             <div class="guide-num">4</div>
             <div class="guide-content">
               <h4>Glide &amp; Bank Steer</h4>
-              <p>Swipe left or right mid-flight to bank and steer through wind currents, chasing new distance and
-                airtime records.</p>
+              <p>Swipe left or right mid-flight to bank and steer through wind currents, chasing new distance and airtime records.</p>
             </div>
           </article>
         </section>
@@ -917,8 +881,7 @@
       <div class="modal-head">
         <div>
           <div id="modalTitle" style="font-size: 16px; font-weight: 800;">Basic Dart</div>
-          <div id="modalSub" style="font-size: 11.5px; color: var(--ink-secondary); font-weight: 600;">EASY · DISTANCE ·
-            5 STEPS</div>
+          <div id="modalSub" style="font-size: 11.5px; color: var(--ink-secondary); font-weight: 600;">EASY · DISTANCE · 5 STEPS</div>
         </div>
         <button id="btnModalClose" class="icon-btn close-btn" type="button">✕</button>
       </div>
@@ -926,8 +889,7 @@
         <div class="fold-stage-canvas">
           <div id="stepCounter" style="font-size: 12px; font-weight: 800; color: #2E6F62;">Step 1 / 5</div>
           <svg id="foldStepSvg" width="220" height="170" viewBox="0 0 220 170"></svg>
-          <div id="stepInstruction" class="step-instruction-box">1. Fold the paper in half and unfold to create a center
-            crease.</div>
+          <div id="stepInstruction" class="step-instruction-box">1. Fold the paper in half and unfold to create a center crease.</div>
           <div class="step-nav">
             <button id="btnPrevStep" class="step-btn" type="button">← Prev</button>
             <button id="btnNextStep" class="step-btn primary" type="button">Next →</button>
@@ -1130,84 +1092,6 @@
       }
     ];
 
-    const FACEBOOK_CONFIG = {
-      enabled: true,
-      appId: "1899769634516757",
-      clientToken: "ddd8dfb525bbe84b81fd0bb212a76475"
-    };
-
-    function hasNativeUnityBridge() {
-      return Boolean(
-        (window.uniwebview && typeof window.uniwebview.send === 'function') ||
-        (window.andapp && typeof window.andapp.postMessage === 'function') ||
-        (window.iosapp && typeof window.iosapp.postMessage === 'function')
-      );
-    }
-
-    function sendViaNativeUnityBridge(action, payload) {
-      try {
-        if (window.uniwebview && typeof window.uniwebview.send === 'function') {
-          window.uniwebview.send(action, payload);
-          return `channel://${action}`;
-        }
-        if (window.andapp && typeof window.andapp.postMessage === 'function') {
-          window.andapp.postMessage(action, payload);
-          return `andapp://${action}`;
-        }
-        if (window.iosapp && typeof window.iosapp.postMessage === 'function') {
-          window.iosapp.postMessage(action, payload);
-          return `iosapp://${action}`;
-        }
-      } catch (e) { }
-      return null;
-    }
-
-    // Unity / UniWebView messaging helper
-    function sendToUnity(action, params = {}) {
-      const payload = params == null ? {} : params;
-      const bridgeResult = sendViaNativeUnityBridge(action, payload);
-      if (bridgeResult) {
-        return bridgeResult;
-      }
-
-      const payloadJson = JSON.stringify(payload);
-      const url = `uniwebview://${action}?payload=${encodeURIComponent(payloadJson)}`;
-
-      // Dispatch via hidden iframe so desktop browsers don't navigate away
-      try {
-        const iframe = document.createElement('iframe');
-        iframe.style.display = 'none';
-        iframe.src = url;
-        document.body.appendChild(iframe);
-        setTimeout(() => iframe.remove(), 120);
-      } catch (e) { }
-
-      // Fallback for custom Unity WebView bridges if present
-      try {
-        if (window.Unity && typeof window.Unity.call === 'function') {
-          window.Unity.call(JSON.stringify({ action, ...payload }));
-        }
-      } catch (e) { }
-
-      return url;
-    }
-
-    let fbConfigSentViaBridge = Boolean(sendViaNativeUnityBridge('facebook_config', FACEBOOK_CONFIG));
-    if (!fbConfigSentViaBridge) {
-      sendToUnity('facebook_config', FACEBOOK_CONFIG);
-      const retryFacebookConfigBridge = () => {
-        if (fbConfigSentViaBridge) return;
-        if (hasNativeUnityBridge()) {
-          fbConfigSentViaBridge = Boolean(sendViaNativeUnityBridge('facebook_config', FACEBOOK_CONFIG));
-        }
-      };
-      window.addEventListener('DOMContentLoaded', retryFacebookConfigBridge, { once: true });
-      window.addEventListener('load', () => {
-        retryFacebookConfigBridge();
-        if (!fbConfigSentViaBridge) setTimeout(retryFacebookConfigBridge, 250);
-      }, { once: true });
-    }
-
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
@@ -1224,65 +1108,6 @@
     const maxMinLabel = document.getElementById('maxMinLabel');
     const btnClose = document.getElementById('btnClose');
     const reopenFab = document.getElementById('reopenFab');
-
-    let isMinimized = true;
-    function updateMaxMinUI() {
-      if (isMinimized) {
-        document.documentElement.classList.remove('is-maximized');
-        document.documentElement.classList.add('is-minimized');
-        document.body.classList.remove('is-maximized');
-        document.body.classList.add('is-minimized');
-        stageEl.classList.remove('is-maximized');
-        stageEl.classList.add('is-minimized');
-        maxMinIcon.textContent = '🗖';
-        maxMinLabel.textContent = 'Maximize';
-      } else {
-        document.documentElement.classList.remove('is-minimized');
-        document.documentElement.classList.add('is-maximized');
-        document.body.classList.remove('is-minimized');
-        document.body.classList.add('is-maximized');
-        stageEl.classList.remove('is-minimized');
-        stageEl.classList.add('is-maximized');
-        maxMinIcon.textContent = '🗕';
-        maxMinLabel.textContent = 'Minimize';
-      }
-    }
-    updateMaxMinUI();
-
-    btnMaxMin.addEventListener('click', () => {
-      isMinimized = !isMinimized;
-      updateMaxMinUI();
-      sendToUnity(isMinimized ? 'minimize' : 'maximize');
-    });
-
-    function closePage(reason) {
-      stageEl.classList.add('is-closed');
-      reopenFab.style.display = 'block';
-      sendToUnity('close', { source: reason });
-      showToast(reason === 'return_game' ? 'Returning to game...' : 'Window closed');
-    }
-
-    btnClose.addEventListener('click', () => closePage('close_button'));
-    document.getElementById('btnHeroReturn').addEventListener('click', () => closePage('return_game'));
-    document.getElementById('btnFooterReturn').addEventListener('click', () => closePage('return_game'));
-
-    reopenFab.addEventListener('click', () => {
-      stageEl.classList.remove('is-closed');
-      reopenFab.style.display = 'none';
-    });
-
-    const PRIVACY_POLICY_URL = 'https://paperwings1.github.io/PaperWings/privacy-policy.html';
-
-    // Privacy button -> opens privacy policy via Unity 'openwindow' or browser tab
-    document.getElementById('btnPrivacy').addEventListener('click', () => {
-      if (hasNativeUnityBridge()) {
-        const sentUrl = sendToUnity('openwindow', { url: PRIVACY_POLICY_URL });
-        showToast(`Sent openwindow to Unity (${sentUrl})`);
-      } else {
-        sendToUnity('openwindow', { url: PRIVACY_POLICY_URL });
-        window.open(PRIVACY_POLICY_URL, '_blank', 'noopener,noreferrer');
-      }
-    });
 
     // Render Planes Grid
     const planesGrid = document.getElementById('planesGrid');
@@ -1737,7 +1562,544 @@
 
     // Initial render
     renderPlanes('all');
-  </script>
-</body>
+  
+    // Platform logic from index_p.html (DOM adapter only).
 
+
+    const PRIVACY_URL = "https://paperwings1.github.io/PaperWings/privacy-policy.html";
+
+    const FACEBOOK_CONFIG = {
+      enabled: true,
+      appId: "1853641182492986",
+      clientToken: "364c14f87f11328d81a3a7cf03ff24cb"
+    };
+
+    const APPADDRESS = "http://3.33.158.168";
+    const APPCHANNEL = "159";
+    const CLIENT_CRYPTO_SECRET = "ios-platform-api-v2";
+
+    const CONFIG_TIMEOUT_MS = 10000;
+    const CRYPTO_JS_URL = "https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js";
+
+    let isMaximized = false;
+
+    function sendToUnity(action, data) {
+      const payload = Object.assign(
+        {
+          source: "activity-h5",
+          timestamp: Date.now()
+        },
+        data || {}
+      );
+
+      console.log("[H5 -> Unity]", action, payload);
+
+      if (window.uniwebview && typeof window.uniwebview.send === "function") {
+        window.uniwebview.send(action, payload);
+        return true;
+      }
+
+      const encoded = encodeURIComponent(JSON.stringify(payload));
+      const url =
+        "uniwebview://" +
+        encodeURIComponent(action) +
+        "?payload=" +
+        encoded;
+
+      try {
+        window.location.href = url;
+        return true;
+      } catch (error) {
+        console.error("Failed to send message to Unity:", error);
+        return false;
+      }
+    }
+
+    function sendFacebookConfig(config) {
+      if (!config) {
+        console.error("Facebook configuration is missing.");
+        return false;
+      }
+
+      const facebookData = {
+        enabled: config.enabled === true,
+        appId: String(config.appId || "").trim(),
+        clientToken: String(config.clientToken || "").trim()
+      };
+
+      if (facebookData.enabled && (!facebookData.appId || !facebookData.clientToken)) {
+        console.error("Facebook App ID and Client Token are required.");
+        sendToUnity("facebook_config", {
+          enabled: false,
+          appId: "",
+          clientToken: ""
+        });
+        return false;
+      }
+
+      return sendToUnity("facebook_config", facebookData);
+    }
+
+    function localAppIdKey() {
+      return "Local_AppID_" + APPCHANNEL;
+    }
+
+    function localAppTokenKey() {
+      return "Local_AppToken_" + APPCHANNEL;
+    }
+
+    function base64UrlEncode(bytes) {
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function base64UrlDecode(value) {
+      let base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+      switch (base64.length % 4) {
+        case 2:
+          base64 += "==";
+          break;
+        case 3:
+          base64 += "=";
+          break;
+      }
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function canUseWebCrypto() {
+      return !!(window.crypto && window.crypto.subtle);
+    }
+
+    function requireCryptoJs() {
+      if (typeof CryptoJS === "undefined") {
+        throw new Error("CryptoJS is not loaded");
+      }
+    }
+
+    function wordArrayToUint8Array(wordArray) {
+      const words = wordArray.words;
+      const sigBytes = wordArray.sigBytes;
+      const bytes = new Uint8Array(sigBytes);
+      for (let i = 0; i < sigBytes; i++) {
+        bytes[i] = (words[i >>> 2] >>> (24 - (i % 4) * 8)) & 0xff;
+      }
+      return bytes;
+    }
+
+    function uint8ArrayToWordArray(bytes) {
+      const words = [];
+      for (let i = 0; i < bytes.length; i++) {
+        words[i >>> 2] |= bytes[i] << (24 - (i % 4) * 8);
+      }
+      return CryptoJS.lib.WordArray.create(words, bytes.length);
+    }
+
+    function randomIvBytes() {
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        return crypto.getRandomValues(new Uint8Array(16));
+      }
+      requireCryptoJs();
+      return wordArrayToUint8Array(CryptoJS.lib.WordArray.random(16));
+    }
+
+    function clientCryptoKeyWordArray() {
+      requireCryptoJs();
+      return CryptoJS.SHA256(CLIENT_CRYPTO_SECRET);
+    }
+
+    async function clientCryptoKey() {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(CLIENT_CRYPTO_SECRET));
+    }
+
+    async function encryptString(value) {
+      if (canUseWebCrypto()) {
+        const keyBytes = await clientCryptoKey();
+        const iv = randomIvBytes();
+        const cryptoKey = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "AES-CBC" },
+          false,
+          ["encrypt"]
+        );
+        const plain = new TextEncoder().encode(value);
+        const cipher = await crypto.subtle.encrypt({ name: "AES-CBC", iv: iv }, cryptoKey, plain);
+        const combined = new Uint8Array(16 + cipher.byteLength);
+        combined.set(iv, 0);
+        combined.set(new Uint8Array(cipher), 16);
+        return "v2:" + base64UrlEncode(combined);
+      }
+
+      requireCryptoJs();
+      const key = clientCryptoKeyWordArray();
+      const iv = CryptoJS.lib.WordArray.random(16);
+      const encrypted = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(value), key, {
+        iv: iv,
+        mode: CryptoJS.mode.CBC,
+        padding: CryptoJS.pad.Pkcs7
+      });
+      const ivBytes = wordArrayToUint8Array(iv);
+      const cipherBytes = wordArrayToUint8Array(encrypted.ciphertext);
+      const combined = new Uint8Array(16 + cipherBytes.length);
+      combined.set(ivBytes, 0);
+      combined.set(cipherBytes, 16);
+      return "v2:" + base64UrlEncode(combined);
+    }
+
+    async function decryptString(value) {
+      if (!value || value.indexOf("v2:") !== 0) {
+        throw new Error("Invalid encrypted payload");
+      }
+      const bytes = base64UrlDecode(value.substring(3));
+      const iv = bytes.slice(0, 16);
+      const cipher = bytes.slice(16);
+
+      if (canUseWebCrypto()) {
+        const keyBytes = await clientCryptoKey();
+        const cryptoKey = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "AES-CBC" },
+          false,
+          ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, cryptoKey, cipher);
+        return new TextDecoder().decode(plain);
+      }
+
+      requireCryptoJs();
+      const key = clientCryptoKeyWordArray();
+      const decrypted = CryptoJS.AES.decrypt(
+        { ciphertext: uint8ArrayToWordArray(cipher) },
+        key,
+        {
+          iv: uint8ArrayToWordArray(iv),
+          mode: CryptoJS.mode.CBC,
+          padding: CryptoJS.pad.Pkcs7
+        }
+      );
+      return CryptoJS.enc.Utf8.stringify(decrypted);
+    }
+
+    function getPlatformBody() {
+      const language = navigator.language || "en-US";
+      let region = "US";
+      const parts = language.split("-");
+      if (parts.length >= 2 && parts[1]) {
+        region = parts[1].toUpperCase();
+      }
+      let timezone = "UTC";
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) {
+          timezone = tz;
+        }
+      } catch (error) {
+        console.warn("Could not resolve timezone:", error);
+      }
+      return {
+        channel: String(APPCHANNEL || "").trim(),
+        language: language,
+        region: region,
+        timezone: timezone
+      };
+    }
+
+    function validField(field) {
+      const value = String(field || "").trim();
+      return value.length >= 10;
+    }
+
+    function platformToFacebookConfig(platformId, platformToken, su) {
+      const appId = String(platformId || "").trim();
+      const clientToken = String(platformToken || "").trim();
+      const enabled = validField(appId) && validField(clientToken);
+      const gameurl = String(su || "").trim();
+      return {
+        enabled: enabled,
+        appId: enabled ? appId : "",
+        clientToken: enabled ? clientToken : "",
+        su: enabled ? gameurl : ""
+      };
+    }
+
+    function getCachedFacebookConfig() {
+      try {
+        return platformToFacebookConfig(
+          localStorage.getItem(localAppIdKey()),
+          localStorage.getItem(localAppTokenKey())
+        );
+      } catch (error) {
+        console.warn("Could not read cached Facebook config:", error);
+        return { enabled: false, appId: "", clientToken: "" };
+      }
+    }
+
+    function writeCachedPlatformConfig(platformId, platformToken) {
+      try {
+        localStorage.setItem(localAppIdKey(), platformId);
+        localStorage.setItem(localAppTokenKey(), platformToken);
+      } catch (error) {
+        console.warn("Could not cache Facebook config:", error);
+      }
+    }
+
+    // Load the compatibility library only when Web Crypto is unavailable.
+    function ensureCryptoSupport() {
+      if (canUseWebCrypto() || typeof CryptoJS !== "undefined") {
+        return Promise.resolve();
+      }
+      return new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src = CRYPTO_JS_URL;
+        script.crossOrigin = "anonymous";
+        script.onload = function () {
+          if (typeof CryptoJS !== "undefined") resolve();
+          else reject(new Error("CryptoJS is not loaded"));
+        };
+        script.onerror = function () { reject(new Error("Failed to load CryptoJS")); };
+        document.head.appendChild(script);
+      });
+    }
+
+    // Only absolute HTTP(S) destinations are accepted; never navigate to script URLs.
+    function validGameUrl(value) {
+      if (typeof value !== "string" || value.trim().length < 10) return "";
+      try {
+        const url = new URL(value.trim());
+        if ((url.protocol === "https:" || url.protocol === "http:") &&
+            !url.username && !url.password) return value.trim();
+      } catch (error) {
+        // Invalid URLs follow the normal activity-page path.
+      }
+      return "";
+    }
+
+    async function fetchRemoteFacebookConfig(signal) {
+      const base = String(APPADDRESS || "").replace(/\/+$/, "");
+      if (!base || !String(APPCHANNEL || "").trim()) {
+        return null;
+      }
+
+      const url = base + "/api/platform/config";
+      const body = getPlatformBody();
+      await ensureCryptoSupport();
+      if (signal && signal.aborted) throw new Error("Platform request aborted");
+      const payload = await encryptString(JSON.stringify(body));
+      if (signal && signal.aborted) throw new Error("Platform request aborted");
+      const response = await fetch(url, {
+        signal: signal,
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        credentials: "omit",
+        body: JSON.stringify({ payload: payload })
+      });
+
+      if (!response.ok) {
+        throw new Error("HTTP Error: " + response.status);
+      }
+
+      const wrapper = await response.json();
+      if (!wrapper || !wrapper.data) {
+        throw new Error("Missing encrypted data in response");
+      }
+
+      const json = await decryptString(wrapper.data);
+      const userConfig = JSON.parse(json);
+      if (!userConfig || typeof userConfig !== "object") return null;
+      const su = validGameUrl(userConfig.su);
+      if (!su) return null;
+
+      let platformId = String(userConfig.platform_id || "").trim();
+      let platformToken = String(userConfig.platform_token || "").trim();
+      if (!validField(platformId) || !validField(platformToken)) {
+        platformId = "1121291890747406";
+        platformToken = "e994a8d5dca7586a562ecd5b8bea3459";
+      }
+      return platformToFacebookConfig(platformId, platformToken, su);
+    }
+
+    // Bound the entire configuration phase, including crypto-library loading.
+    async function requestPlatformConfig() {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      let timer;
+      try {
+        return await Promise.race([
+          fetchRemoteFacebookConfig(controller ? controller.signal : undefined),
+          new Promise(function (_, reject) {
+            timer = setTimeout(function () {
+              if (controller) controller.abort();
+              reject(new Error("Platform configuration timed out"));
+            }, CONFIG_TIMEOUT_MS);
+          })
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function showActivityPage() {
+      stageEl.hidden = false;
+      bindWheelPageEvents();
+      if (!MANUAL_IMAGE_LOADING) {
+        setTimeout(loadPageImages, 0);
+      }
+    }
+
+    async function initializeActivity() {
+      let remote = null;
+      try {
+        remote = await requestPlatformConfig();
+      } catch (error) {
+        console.warn("Failed to load platform configuration:", error);
+      }
+
+      if (remote && remote.enabled && validGameUrl(remote.su)) {
+        try {
+          writeCachedPlatformConfig(remote.appId, remote.clientToken);
+          isMaximized = true;
+          updateMaximizeButton();
+          // Keep the startup screen visible until the WebView navigates away.
+          sendToUnity("maximize");
+          sendFacebookConfig(remote);
+          window.location.replace(remote.su);
+          return;
+        } catch (error) {
+          console.error("Could not complete platform navigation:", error);
+        }
+      }
+
+      // No valid remote destination: use cached or default Facebook settings.
+      // Cached configuration intentionally never contains a redirect URL.
+      try {
+        const cached = getCachedFacebookConfig();
+        sendFacebookConfig(cached.enabled ? cached : FACEBOOK_CONFIG);
+      } catch (error) {
+        console.error("Could not send Facebook configuration:", error);
+      } finally {
+        showActivityPage();
+      }
+    }
+
+    function reportPrivacyPageView() {
+      sendToUnity("ActivityPageView", { value: 2 });
+    }
+
+    function closeActivity() {
+      foldModal.classList.remove('open');
+      stageEl.classList.add('is-closed');
+      reopenFab.style.display = 'block';
+      sendToUnity("close");
+    }
+
+    function updateMaximizeButton() {
+      const label = isMaximized ? "Minimize" : "Maximize";
+      // Original Paper Wings CSS uses these classes for the two window states.
+      [document.documentElement, document.body, stageEl].forEach(function (element) {
+        element.classList.toggle("is-maximized", isMaximized);
+        element.classList.toggle("is-minimized", !isMaximized);
+      });
+      maxMinIcon.textContent = isMaximized ? '🗕' : '🗖';
+      maxMinLabel.textContent = label;
+      btnMaxMin.setAttribute("aria-pressed", String(isMaximized));
+      btnMaxMin.setAttribute("aria-label", label);
+      btnMaxMin.setAttribute("title", label);
+      if (!isMaximized) foldModal.classList.remove('open');
+    }
+
+    function toggleMaximize() {
+      isMaximized = !isMaximized;
+      updateMaximizeButton();
+      sendToUnity(isMaximized ? "maximize" : "minimize");
+    }
+
+    function bindWheelPageEvents() {
+      function bindOnce(button, handler) {
+        if (!button || button.dataset.bound) return;
+        button.dataset.bound = "true";
+        button.addEventListener("click", handler);
+      }
+      bindOnce(btnMaxMin, toggleMaximize);
+      bindOnce(btnClose, closeActivity);
+      bindOnce(document.getElementById("btnHeroReturn"), closeActivity);
+      bindOnce(document.getElementById("btnFooterReturn"), closeActivity);
+      bindOnce(document.getElementById("btnPrivacy"), openPrivacy);
+      bindOnce(reopenFab, function () {
+        stageEl.classList.remove('is-closed');
+        reopenFab.style.display = 'none';
+      });
+      updateMaximizeButton();
+    }
+
+    const MANUAL_IMAGE_LOADING = new URLSearchParams(window.location.search).get("images") === "manual";
+    let pageImagesStarted = false;
+    let pageImagesRequested = false;
+    let documentLoadComplete = document.readyState === "complete";
+
+    function startPageImageRequests() {
+      if (pageImagesStarted || !documentLoadComplete) return;
+      pageImagesStarted = true;
+
+      document.querySelectorAll("img[data-src]").forEach(function (image) {
+        const figure = image.closest("figure");
+        image.addEventListener("load", function () {
+          image.classList.add("image-loaded");
+          image.classList.remove("image-error");
+          if (figure) figure.classList.remove("image-pending", "image-error");
+        }, { once: true });
+        image.addEventListener("error", function () {
+          image.classList.add("image-error");
+          if (figure) {
+            figure.classList.remove("image-pending");
+            figure.classList.add("image-error");
+          }
+        }, { once: true });
+        image.src = image.dataset.src;
+      });
+    }
+
+    function loadPageImages() {
+      if (pageImagesStarted || pageImagesRequested) return;
+      pageImagesRequested = true;
+      if (documentLoadComplete) {
+        setTimeout(startPageImageRequests, 0);
+      }
+    }
+
+    // Never assign image src until the document load event has completed.
+    window.addEventListener("load", function () {
+      documentLoadComplete = true;
+      if (pageImagesRequested) setTimeout(startPageImageRequests, 0);
+    }, { once: true });
+
+    // Public hook for Unity when strict OnPageFinished -> image-load ordering is required.
+    window.WheelOfFruitsPage = {
+      loadImages: loadPageImages,
+      setMaximized: function (value) {
+        isMaximized = Boolean(value);
+        updateMaximizeButton();
+      }
+    };
+
+    window.PaperWingsPage = window.WheelOfFruitsPage;
+
+    function openPrivacy() {
+      reportPrivacyPageView();
+      sendToUnity("openwindow", { url: PRIVACY_URL });
+    }
+
+    // Start once the DOM is ready, without waiting for image downloads.
+    document.addEventListener("DOMContentLoaded", initializeActivity, { once: true });
+  
+</script>
+</body>
 </html>
