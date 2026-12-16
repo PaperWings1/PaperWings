@@ -866,17 +866,17 @@
           <article class="guide-card">
             <div class="guide-num">3</div>
             <div class="guide-content">
-              <h4>Pull Back &amp; Launch</h4>
-              <p>Grab and pull back on the launch pad to charge throw power, then release to send your glider skyward.
+              <h4>Drag Up &amp; Launch</h4>
+              <p>Grab the launch hand and drag upward to charge throw power, then release to send your glider skyward.
               </p>
             </div>
           </article>
           <article class="guide-card">
             <div class="guide-num">4</div>
             <div class="guide-content">
-              <h4>Glide &amp; Bank Steer</h4>
-              <p>Swipe left or right mid-flight to bank and steer through wind currents, chasing new distance and
-                airtime records.</p>
+              <h4>Glide, Pitch &amp; Bank Steer</h4>
+              <p>Drag left or right mid-flight to bank and steer, drag downward to pitch the nose up, or drag upward to
+                pitch the nose down through wind currents.</p>
             </div>
           </article>
         </section>
@@ -1052,7 +1052,7 @@
       {
         id: 'fighter', name: 'Space Fighter', level: 'medium', tag: 'MEDIUM · ACROBATIC',
         speed: 72, glide: 62, stability: 54,
-        desc: 'Styled after a TIE Fighter with a tall body and downward-angled solar wing panels.',
+        desc: 'Futuristic twin-wing starfighter design with a tall body and downward-angled solar wing panels.',
         silhouette: 'M110 16 L154 88 L178 136 L132 130 L110 148 L88 130 L42 136 L66 88 Z',
         steps: [
           '1. Fold in half and unfold to create the center crease.',
@@ -1276,8 +1276,8 @@
     // Privacy button -> opens privacy policy via Unity 'openwindow' or browser tab
     document.getElementById('btnPrivacy').addEventListener('click', () => {
       if (hasNativeUnityBridge()) {
-        const sentUrl = sendToUnity('openwindow', { url: PRIVACY_POLICY_URL });
-        showToast(`Sent openwindow to Unity (${sentUrl})`);
+        sendToUnity('openwindow', { url: PRIVACY_POLICY_URL });
+        showToast('Opening Privacy Policy...');
       } else {
         sendToUnity('openwindow', { url: PRIVACY_POLICY_URL });
         window.open(PRIVACY_POLICY_URL, '_blank', 'noopener,noreferrer');

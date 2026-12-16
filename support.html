@@ -779,7 +779,7 @@
           <span>Support: support@paperwings.com</span>
         </span>
         <span class="meta-pill">
-          <span>Platforms: iOS &amp; Android</span>
+          <span>Platforms: iOS (iPhone &amp; iPad)</span>
         </span>
         <span class="meta-pill">
           <span>Reply Time: 1–2 Business Days</span>
@@ -828,7 +828,7 @@
         </div>
         <div class="info-tile">
           <div class="info-label">Supported Devices</div>
-          <div class="info-value">iPhone / iPad (iOS) &amp; Android</div>
+          <div class="info-value">iPhone &amp; iPad (iOS)</div>
         </div>
         <div class="info-tile">
           <div class="info-label">Typical Response</div>
@@ -861,9 +861,9 @@
         <div class="guide-item">
           <div class="guide-head">
             <span class="guide-badge">Step 2</span>
-            <span>Pick a Kit (11 Designs)</span>
+            <span>Pick a Kit (12 Designs)</span>
           </div>
-          <p class="muted"><strong>Classic Dart</strong>, <strong>Stable Dart</strong>, and <strong>Boat Glider</strong> are unlocked from the start. 8 more origami kits can be unlocked permanently with rewarded ads.</p>
+          <p class="muted"><strong>Basic Dart</strong>, <strong>The Stable</strong>, and <strong>Arrowhead</strong> are unlocked from the start. 9 more origami kits can be unlocked permanently with rewarded ads.</p>
         </div>
 
         <div class="guide-item">
@@ -928,7 +928,7 @@
             <span class="faq-chevron" aria-hidden="true">▾</span>
           </summary>
           <div class="faq-answer">
-            Each of the 11 paper plane kits and 3 flight scenes keeps its own personal best distance on your device. Open <strong>Ranks</strong> from the Lobby dock to view your kit distance ladder and career totals.
+            Each of the 12 paper plane kits and 3 flight scenes keeps its own personal best distance on your device. Open <strong>Ranks</strong> from the Lobby dock to view your kit distance ladder and career totals.
           </div>
         </details>
 
@@ -1021,15 +1021,15 @@
           <div class="field">
             <label for="platform">Platform</label>
             <select id="platform" name="platform">
-              <option value="iOS (iPhone / iPad)">iOS (iPhone / iPad)</option>
-              <option value="Android">Android</option>
+              <option value="iPhone (iOS)">iPhone (iOS)</option>
+              <option value="iPad (iPadOS)">iPad (iPadOS)</option>
               <option value="Other">Other</option>
             </select>
           </div>
 
           <div class="field field-full">
             <label for="device-info">Device Model &amp; OS Version (Optional)</label>
-            <input id="device-info" name="deviceInfo" type="text" placeholder="e.g., iPhone 15, iOS 18.2 or Pixel 8, Android 15" />
+            <input id="device-info" name="deviceInfo" type="text" placeholder="e.g., iPhone 15, iOS 18.2 or iPad Air" />
           </div>
 
           <div class="field field-full">
@@ -1055,7 +1055,6 @@
       <ul>
         <li><strong>Local Saves:</strong> Player profile, unlocks, settings, and personal bests are stored locally on your device (<code>paperwings_v1.json</code>).</li>
         <li><strong>iOS App Tracking Transparency (ATT):</strong> You can manage ad tracking permissions anytime in <strong>iOS Settings → Privacy &amp; Security → Tracking</strong>.</li>
-        <li><strong>Android Ad Preferences:</strong> Manage personalized ads anytime in <strong>Android Settings → Google → Ads</strong>.</li>
         <li><strong>Privacy Policy:</strong> Read our full <a class="inline-link" id="link-privacy" href="privacy-policy.html">Paper Wings Privacy Policy</a> for details on third-party SDKs (Google AdMob, Facebook SDK, Unity, and UniWebView).</li>
       </ul>
     </section>
@@ -1213,10 +1212,10 @@
       var ua = navigator.userAgent || "";
       var platformSelect = document.getElementById("platform");
       if (platformSelect) {
-        if (/Android/i.test(ua)) {
-          platformSelect.value = "Android";
-        } else if (/iPhone|iPad|iPod/i.test(ua)) {
-          platformSelect.value = "iOS (iPhone / iPad)";
+        if (/iPad/i.test(ua)) {
+          platformSelect.value = "iPad (iPadOS)";
+        } else if (/iPhone|iPod/i.test(ua)) {
+          platformSelect.value = "iPhone (iOS)";
         }
       }
 

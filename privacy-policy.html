@@ -115,7 +115,7 @@
     }
 
     .close-btn {
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
       gap: 7px;
@@ -132,6 +132,10 @@
       flex-shrink: 0;
       box-shadow: 0 3px 0 var(--terracotta-dark), 0 6px 14px rgba(217, 91, 74, 0.28);
       transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    body.in-webview .close-btn {
+      display: inline-flex;
     }
 
     .close-btn:active {
@@ -375,7 +379,12 @@
     }
 
     .bottom-close-wrap {
+      display: none;
       margin: 18px 0 8px;
+    }
+
+    body.in-webview .bottom-close-wrap {
+      display: block;
     }
 
     .bottom-close-btn {
@@ -469,10 +478,10 @@
       <div class="meta-row">
         <span class="meta-pill">
           <span class="meta-dot"></span>
-          <span>Effective Date: December 14, 2026</span>
+          <span>Effective Date: December 16, 2026</span>
         </span>
         <span class="meta-pill">
-          <span>Applies to: Paper Wings (Android / iOS)</span>
+          <span>Applies to: Paper Wings (iOS)</span>
         </span>
       </div>
     </header>
@@ -493,7 +502,7 @@
         <span class="section-num">1</span>
         <span>Introduction &amp; Scope</span>
       </h2>
-      <p>Welcome to <strong>Paper Wings</strong> (the "App"). We respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how information is collected, stored, used, and safeguarded when you use Paper Wings on Android, iOS, and embedded in-app web pages.</p>
+      <p>Welcome to <strong>Paper Wings</strong> (the "App"). We respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how information is collected, stored, used, and safeguarded when you use Paper Wings on iOS (iPhone and iPad) and embedded in-app web pages.</p>
       <p>Please read this policy carefully before using the App. By continuing to use the App, you acknowledge that you have read and understood the practices described herein.</p>
     </section>
 
@@ -505,8 +514,7 @@
       </h2>
       <p>Paper Wings does not require account registration. Your game progress and preferences are stored locally on your device (<code>paperwings_v1.json</code>), including:</p>
       <ul>
-        <li><strong>Local Player Profile:</strong> Your locally chosen display name (default: "Ridge Sparrow") and avatar selection.</li>
-        <li><strong>Gameplay Progress &amp; Stats:</strong> Unlocked scenes and paper plane kits, active selections, best distance, total flights, total distance, latest fold quality metrics, and daily challenge status.</li>
+        <li><strong>Gameplay Progress &amp; Stats:</strong> Unlocked scenes and paper plane kits, active selections, best distance, total flights, total distance, and latest fold quality metrics.</li>
         <li><strong>Preferences:</strong> Sound effects, music, haptics, and flight assist toggles.</li>
         <li><strong>Basic Gameplay Events:</strong> Operational events such as app launch, scene selection, fold start/completion, settings changes, and screen viewport dimensions to support app stability and analytics.</li>
       </ul>
@@ -528,7 +536,7 @@
             <span class="sdk-name">Google Mobile Ads (AdMob)</span>
             <span class="sdk-tag">Advertising</span>
           </div>
-          <p class="muted">Serves App Open, Banner, Interstitial, and Rewarded ads (passive ads unlock after 10 flights; rewarded ads are user-initiated). May collect advertising IDs (IDFA / AAID), IP address, approximate location, device info, and ad interaction metrics.</p>
+          <p class="muted">Serves App Open, Banner, Interstitial, and Rewarded ads (passive ads unlock after 10 flights; rewarded ads are user-initiated). May collect advertising identifiers (IDFA, subject to iOS ATT permission), IP address, approximate location, device info, and ad interaction metrics.</p>
           <a class="sdk-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>
         </div>
 
@@ -582,7 +590,8 @@
       <p>Depending on your jurisdiction (such as GDPR or CCPA), you have the right to manage your data:</p>
       <ul>
         <li><strong>Delete Local Data:</strong> Use "Reset Progress" in Settings or uninstall the App to delete all locally stored save data.</li>
-        <li><strong>Opt Out of Personalized Ads:</strong> Manage ad tracking via iOS Settings (Privacy &amp; Security → Tracking) or Android Settings (Google → Ads).</li>
+        <li><strong>Data Retention:</strong> Local gameplay data is stored solely on your device until you reset progress or uninstall the App. Data processed by third-party SDKs (such as Google AdMob, Meta SDK, and Unity) is retained in accordance with their respective privacy policies.</li>
+        <li><strong>Opt Out of Personalized Ads:</strong> Manage ad tracking via iOS Settings (Privacy &amp; Security → Tracking).</li>
         <li><strong>Inquiries &amp; Requests:</strong> Contact us using the details below for questions or assistance regarding data handling.</li>
       </ul>
     </section>
@@ -593,7 +602,7 @@
         <span class="section-num">6</span>
         <span>Children's Privacy &amp; Policy Updates</span>
       </h2>
-      <p><strong>Children's Privacy:</strong> We do not knowingly collect personal information from children under the applicable age of digital consent without parental permission. If you believe a child has provided personal data, please contact us so we can take appropriate action.</p>
+      <p><strong>Age Requirement &amp; Children's Privacy (16+):</strong> Paper Wings is intended for users aged 16 and older (16+). We do not knowingly collect personal information from anyone under the age of 16. If you believe a child under 16 has provided personal data through the App or integrated services, please contact us so we can take appropriate action.</p>
       <p><strong>Policy Updates:</strong> We may update this Privacy Policy from time to time. Any changes will be reflected by updating the Effective Date at the top of this page.</p>
     </section>
 
@@ -661,6 +670,10 @@
           return true;
         }
         return false;
+      }
+
+      if (hasUnityBridge()) {
+        document.body.classList.add("in-webview");
       }
 
       function handleClose() {
